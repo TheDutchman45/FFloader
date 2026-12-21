@@ -399,6 +399,8 @@ Do the same in CSC. In menus, `CoD.FFLoader.IsActive()` tells you whether FFload
 
 **T7Patch:** players need it, so say in your Workshop description or readme that your mod requires [T7Patch](https://github.com/shiversoftdev/t7patch).
 
+**MinHook's license:** `ffloader.dll` has [MinHook](https://github.com/TsudaKageyu/minhook) built into it, and MinHook's BSD 2-Clause license requires its notice to come with the DLL. Ship MinHook's license text with your mod, for example as `zone/LICENSE.MinHook.txt` next to the DLL. The text is in [`../FFloader/minhook/LICENSE.txt`](../FFloader/minhook/LICENSE.txt), and the release zip has it as `LICENSE.MinHook.txt`.
+
 **Credit:** put "Uses FFloader by TheDutchman and Westcheme" (a link to this repository is welcome) in your Workshop description, readme or in-game credits. The [license](../LICENSE) requires it for public releases.
 
 ## Co-op

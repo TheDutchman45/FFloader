@@ -1,0 +1,7 @@
+# Build leftovers (../mod/zone/ffloader.dll is the prebuilt DLL and stays tracked)
+*.o
+*.obj
+tests/*.exe
+
+# FFloader's log, if you test from this folder
+ffloader.log

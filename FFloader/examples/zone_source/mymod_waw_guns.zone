@@ -1,0 +1,31 @@
+>mode,zm
+>type,common
+
+#include "zm_mod.class"
+ignore,core_common
+// This fastfile's own sound bank (sound/zoneconfig/mymod_waw_guns.szc). It's loaded only with this
+// fastfile. Delete the line if the fastfile has no sounds of its own.
+sound,mymod_waw_guns
+
+// mymod_waw_guns: an extra fastfile. FFloader loads it with the maps ui/ffloader_config.lua gives it,
+// and BO3 frees it when the match ends.
+//
+// Build it on its own (or tick it in a ModLauncher that lists every zone, see FFloader's ModLauncher/):
+//   gdtdb\gdtdb.exe /update
+//   bin\linker_modtools.exe -language english -fs_game <yourmod> -modsource mymod_waw_guns
+// That writes zone/mymod_waw_guns.ff and zone/en_mymod_waw_guns.ff (FFloader needs both), plus its
+// xpak and sound bank files.
+//
+// Don't #include this zone from core_mod.zone or zm_mod.zone: that would load it everywhere again.
+// The scripts that use these assets stay in core_mod/zm_mod (see mod/README.md, "What goes where").
+
+// The assets. A weapon entry brings what the weapon itself uses (its models, anims, images); list
+// anything else on its own line, such as wall chalk models or FX your scripts play.
+weapon,mymod_waw_m1_garand
+weapon,mymod_waw_thompson
+weapon,mymod_waw_kar98k
+xmodel,mymod_waw_m1_garand_chalk
+fx,mymod/fx_mymod_waw_muzzle_flash
+
+// Tables your scripts look up only when this fastfile is loaded
+stringtable,gamedata/weapons/zm/mymod_waw_guns.csv

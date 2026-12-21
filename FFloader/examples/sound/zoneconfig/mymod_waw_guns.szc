@@ -1,0 +1,21 @@
+{
+    "Name": "mymod_waw_guns",
+    "IsStandalone": true,
+    "IsProduction": false,
+    "IsShipped": false,
+    "DontDeploy": false,
+    "NoStreamBank": false,
+    "MapFile": "",
+    "Standalone": true,
+    "Builds": [
+        "T7"
+    ],
+    "Sources": [
+        {
+            "Type": "ALIAS",
+            "Name": "mymod_waw_guns",
+            "Filename": "mymod_waw_guns.csv",
+            "Specs": []
+        }
+    ]
+}

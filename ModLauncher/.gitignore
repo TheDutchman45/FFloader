@@ -1,0 +1,17 @@
+GeneratedFiles
+ipch
+x64
+sdk
+*.sdf
+*.opensdf
+*.suo
+*.HavokScriptPlugin
+*.user
+*.aps
+ModLauncher.rar
+ModLauncher.pro
+steam_api64.lib
+steam_api64.dll
+/steam
+# Visual Studio's local cache (IntelliSense database, file index)
+.vs

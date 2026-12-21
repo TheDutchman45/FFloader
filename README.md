@@ -4,8 +4,8 @@
 
 FFloader lets a BO3 Zombies mod pack assets (weapons, models, sounds, ...) into fastfiles of their own and load each one only with the maps that use it, instead of loading everything everywhere.
 
-> [!WARNING]
-> **Not tested in game yet.** FFloader comes from a loader that ran in BO3, but this generic version has only passed its offline tests so far. If you try it, please [open an issue](https://github.com/TheDutchman45/FFloader/issues) with your `ffloader.log`, whether it worked or not.
+> [!IMPORTANT]
+> **Requires [T7Patch](https://github.com/shiversoftdev/t7patch).** FFloader doesn't work without it: the game crashes. You and every player of your mod need T7Patch installed and running, so say so in your mod's description.
 
 ## Credit (required)
 

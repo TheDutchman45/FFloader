@@ -4,8 +4,8 @@ This folder is the source of `ffloader.dll`, the part of FFloader that hooks BO3
 
 **Just want to use FFloader in your mod?** You don't need this folder. The DLL is already built in [`../mod/zone/ffloader.dll`](../mod/zone/), and [`../mod/README.md`](../mod/README.md) explains how to set it up.
 
-> [!WARNING]
-> **Not tested in game yet.** This generic version has only passed its offline tests (below). Please [report](https://github.com/TheDutchman45/FFloader/issues) what happens when you run it.
+> [!IMPORTANT]
+> **Requires [T7Patch](https://github.com/shiversoftdev/t7patch).** FFloader works in game with T7Patch running. Without it the game crashes, and the cause isn't known yet. If you find it, please [open an issue](https://github.com/TheDutchman45/FFloader/issues).
 
 **Contents**
 - [What's in this folder](#whats-in-this-folder)

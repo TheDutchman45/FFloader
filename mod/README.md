@@ -2,8 +2,8 @@
 
 This folder has the three files your mod needs. This guide takes you from setup to shipping. You don't need to know C++ or build anything: the DLL here is already built.
 
-> [!WARNING]
-> **Not tested in game yet.** FFloader comes from a loader that ran in BO3, but this generic version has only passed its offline tests so far. If you try it, please [open an issue](https://github.com/TheDutchman45/FFloader/issues) with your `ffloader.log`, whether it worked or not.
+> [!IMPORTANT]
+> **Requires [T7Patch](https://github.com/shiversoftdev/t7patch).** FFloader doesn't work without it: the game crashes. You and every player of your mod need T7Patch installed and running, so say so in your mod's description.
 
 > [!IMPORTANT]
 > **Credit is required.** If you release a mod, map or anything else that uses FFloader, credit **TheDutchman and Westcheme** somewhere players can see it: your Workshop description, your readme, or your in-game credits. That's a condition of the [license](../LICENSE). Private use doesn't need it.
@@ -63,6 +63,7 @@ The DLL never touches the base game or another mod. It only acts while the mod i
 
 ## Requirements and limits
 
+- **[T7Patch](https://github.com/shiversoftdev/t7patch)**, for you and every player. Without it the game crashes and FFloader doesn't work.
 - **BO3 on Steam, current build** (24784313). On any other build the DLL does nothing and logs `REFUSED` (see [Troubleshooting](#troubleshooting)). A BO3 update would need FFloader updated ([how](../FFloader/README.md#updating-for-a-new-bo3-build)).
 - **Windows**, or Linux with Proton.
 - **The BO3 Mod Tools**, to link your extra fastfiles.
@@ -396,6 +397,8 @@ Do the same in CSC. In menus, `CoD.FFLoader.IsActive()` tells you whether FFload
 
 **Workshop:** the Workshop item has your `zone` folder's files at its top level, so the same files go there. FFloader looks for the DLL in both places (`mods/<mod>/zone/` and `steamapps/workshop/content/311210/<item ID>/`), and logs next to it.
 
+**T7Patch:** players need it, so say in your Workshop description or readme that your mod requires [T7Patch](https://github.com/shiversoftdev/t7patch).
+
 **Credit:** put "Uses FFloader by TheDutchman and Westcheme" (a link to this repository is welcome) in your Workshop description, readme or in-game credits. The [license](../LICENSE) requires it for public releases.
 
 ## Co-op
@@ -409,11 +412,13 @@ If the games load different fastfiles, their scripts can disagree, and a guest c
 
 ## Troubleshooting
 
-Everything shows in `ffloader.log`, next to the DLL (`mods/<mod>/zone/ffloader.log`). Each line starts with a timestamp in milliseconds.
+**The game crashes?** Check that [T7Patch](https://github.com/shiversoftdev/t7patch) is installed and running. FFloader doesn't work without it.
+
+Everything else shows in `ffloader.log`, next to the DLL (`mods/<mod>/zone/ffloader.log`). Each line starts with a timestamp in milliseconds.
 
 | Log | Meaning | What to do |
 | --- | --- | --- |
-| *(no log at all)* | The DLL never ran. | Check steps 1 to 3: the DLL in `mods/<mod>/zone/`, both `rawfile` lines, the `require` line, and a rebuilt `core_mod`. |
+| *(no log at all)* | The DLL never ran. | Check that T7Patch is running, then steps 1 to 3: the DLL in `mods/<mod>/zone/`, both `rawfile` lines, the `require` line, and a rebuilt `core_mod`. |
 | `REFUSED: this BlackOps3.exe ... isn't the build FFloader supports` | Another BO3 build. | FFloader needs updating for it. Your scripts fall back meanwhile. |
 | `REFUSED: DB_LoadXAssets or the zone path lookup isn't what FFloader expects` | Another DLL hooked BO3's loader first, usually another mod's FFloader earlier in this session. | Restart BO3. |
 | `REFUSED: can't tell which mod folder this DLL is in` | The DLL isn't in a mod's folder, or the folder name has characters other than `a-z`, `0-9`, `_` and `-`. | Put it in `mods/<mod>/zone/`. |
@@ -436,6 +441,5 @@ Everything shows in `ffloader.log`, next to the DLL (`mods/<mod>/zone/ffloader.l
 [Open an issue](https://github.com/TheDutchman45/FFloader/issues) with:
 - your `ffloader.log`;
 - your `ui/ffloader_config.lua`;
-- the map, and what you expected to happen.
-
-Reports that it works are just as useful while FFloader hasn't been tested in game.
+- the map, and what you expected to happen;
+- whether T7Patch was running.
